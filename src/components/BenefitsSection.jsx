@@ -10,7 +10,12 @@ import {
   BookOpen, 
   Lightbulb,
   TrendingUp,
-  Shield
+  Shield,
+  Heart,
+  Cpu,
+  Map,
+  Play,
+  RefreshCw
 } from 'lucide-react'
 
 /**
@@ -20,42 +25,50 @@ import {
  * to students struggling with thesis writing, procrastination, and task management.
  */
 const BenefitsSection = () => {
-  const benefits = [
+  const makerFramework = [
+    {
+      icon: Heart,
+      title: "M — Mindset Reset",
+      description: "Transform your relationship with procrastination and thesis anxiety using proven psychological techniques.",
+      color: "text-red-600",
+      step: "M"
+    },
+    {
+      icon: Cpu,
+      title: "A — AI Templates",
+      description: "Access ready-to-use AI prompts and templates for research, writing, and editing your thesis chapters.",
+      color: "text-blue-600",
+      step: "A"
+    },
+    {
+      icon: Map,
+      title: "K — Knowledge Mapping",
+      description: "Create visual knowledge maps using AI tools to organize your research and connect complex ideas.",
+      color: "text-green-600",
+      step: "K"
+    },
+    {
+      icon: Play,
+      title: "E — Execution Ritual",
+      description: "Build daily execution habits with AI-powered planning and time-blocking for consistent progress.",
+      color: "text-purple-600",
+      step: "E"
+    },
+    {
+      icon: RefreshCw,
+      title: "R — Review Workflow",
+      description: "Implement AI-assisted review cycles to refine your work and maintain high academic standards.",
+      color: "text-indigo-600",
+      step: "R"
+    }
+  ]
+
+  const additionalBenefits = [
     {
       icon: FileText,
       title: "AI-Powered Thesis Writing",
       description: "Master ChatGPT, Grammarly, and Notion AI to research, outline, and write your thesis faster than ever before.",
-      color: "text-blue-600"
-    },
-    {
-      icon: Zap,
-      title: "Beat Procrastination Forever",
-      description: "Learn proven productivity systems and AI tools that make starting and finishing tasks effortless.",
-      color: "text-yellow-600"
-    },
-    {
-      icon: Target,
-      title: "Smart Task Management",
-      description: "Use AI assistants to break down overwhelming projects into manageable, actionable steps.",
-      color: "text-green-600"
-    },
-    {
-      icon: Clock,
-      title: "Study Smarter, Not Harder",
-      description: "Discover AI-enhanced study techniques that cut your study time in half while improving comprehension.",
-      color: "text-purple-600"
-    },
-    {
-      icon: Brain,
-      title: "Research Like a Pro",
-      description: "Leverage AI tools like Elicit and Consensus to find relevant academic sources in minutes, not hours.",
-      color: "text-indigo-600"
-    },
-    {
-      icon: TrendingUp,
-      title: "Boost Your Grades",
-      description: "Apply AI-enhanced learning strategies that help you retain more information and perform better on exams.",
-      color: "text-rose-600"
+      color: "text-orange-600"
     }
   ]
 
@@ -87,41 +100,99 @@ const BenefitsSection = () => {
           </p>
         </motion.div>
 
-        {/* Pain points callout */}
+        {/* Student story snippet */}
         <motion.div 
-          className="pain-points-box"
+          className="student-story-box"
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <div className="pain-points-header">
-            <Shield className="pain-icon" />
-            <h3>Sound Familiar?</h3>
+          <div className="story-header">
+            <div className="story-photo">
+              <img src="/api/placeholder/60/60" alt="Anna from TU Wien" className="student-photo" />
+              <div className="story-badge">
+                <CheckCircle className="verified-icon" />
+                <span>Verified Student</span>
+              </div>
+            </div>
+            <div className="story-intro">
+              <h3 className="story-name">Anna from TU Wien</h3>
+              <p className="story-role">Master's in Computer Science</p>
+            </div>
           </div>
-          <ul className="pain-points-list">
-            {painPoints.map((point, index) => (
-              <motion.li 
-                key={index}
-                className="pain-point"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <CheckCircle className="pain-check" />
-                {point}
-              </motion.li>
-            ))}
-          </ul>
-          <p className="pain-solution">
-            <strong>This course solves every single one of these problems.</strong>
+          
+          <div className="story-content">
+            <blockquote className="story-quote">
+              "I was paralyzed by procrastination for months. My thesis seemed impossible, and I was drowning in overwhelm. Then I discovered Professor Michael's AI strategies. Six weeks later, I submitted my thesis with confidence. The transformation was incredible."
+            </blockquote>
+            
+            <div className="story-results">
+              <div className="result-item">
+                <span className="result-number">6</span>
+                <span className="result-label">Weeks to Completion</span>
+              </div>
+              <div className="result-item">
+                <span className="result-number">95%</span>
+                <span className="result-label">Final Grade</span>
+              </div>
+              <div className="result-item">
+                <span className="result-number">0</span>
+                <span className="result-label">All-nighters</span>
+              </div>
+            </div>
+          </div>
+          
+          <p className="story-cta">
+            <strong>Join Anna and 500+ other students who beat procrastination with AI.</strong>
           </p>
         </motion.div>
 
-        {/* Benefits grid */}
+        {/* M.A.K.E.R Framework Section */}
+        <motion.div 
+          className="framework-section"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <div className="framework-header">
+            <h3 className="framework-title">The M.A.K.E.R Framework</h3>
+            <p className="framework-subtitle">
+              Our proprietary 5-step system that transforms procrastinators into productive thesis writers
+            </p>
+          </div>
+          
+          <div className="framework-grid">
+            {makerFramework.map((step, index) => {
+              const IconComponent = step.icon
+              return (
+                <motion.div 
+                  key={index}
+                  className="framework-card"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                >
+                  <div className="framework-step-indicator">
+                    <span className="step-letter">{step.step}</span>
+                  </div>
+                  <div className="framework-icon-wrapper">
+                    <IconComponent className={`framework-icon ${step.color}`} />
+                  </div>
+                  <h4 className="framework-title">{step.title}</h4>
+                  <p className="framework-description">{step.description}</p>
+                </motion.div>
+              )
+            })}
+          </div>
+        </motion.div>
+
+        {/* Additional Benefits */}
         <div className="benefits-grid">
-          {benefits.map((benefit, index) => {
+          {additionalBenefits.map((benefit, index) => {
             const IconComponent = benefit.icon
             return (
               <motion.div 

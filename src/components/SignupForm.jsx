@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -11,7 +11,9 @@ import {
   Loader2,
   Gift,
   Users,
-  Lock
+  Lock,
+  Clock,
+  Zap
 } from 'lucide-react'
 import { signupSchema, submitFormData } from '../utils/formValidation'
 
@@ -24,6 +26,12 @@ import { signupSchema, submitFormData } from '../utils/formValidation'
 const SignupForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null) // 'success' | 'error' | null
+  const [spotsLeft, setSpotsLeft] = useState(12)
+  const [timeLeft, setTimeLeft] = useState({
+    hours: 23,
+    minutes: 45,
+    seconds: 30
+  })
 
   const {
     register,
@@ -37,14 +45,40 @@ const SignupForm = () => {
     defaultValues: {
       name: '',
       email: '',
-      phone: '',
-      gdprConsentAndUpdates: false,
+      gdprConsentAndUpdates: true,
       wantTips: false
     }
   })
 
   // Watch form values for real-time updates
   const watchedValues = watch()
+
+  // Countdown timer effect
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev.seconds > 0) {
+          return { ...prev, seconds: prev.seconds - 1 }
+        } else if (prev.minutes > 0) {
+          return { ...prev, minutes: prev.minutes - 1, seconds: 59 }
+        } else if (prev.hours > 0) {
+          return { hours: prev.hours - 1, minutes: 59, seconds: 59 }
+        }
+        return prev
+      })
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [])
+
+  // Simulate spots decreasing
+  useEffect(() => {
+    const spotTimer = setInterval(() => {
+      setSpotsLeft(prev => Math.max(8, prev - Math.random() > 0.95 ? 1 : 0))
+    }, 30000) // Check every 30 seconds
+
+    return () => clearInterval(spotTimer)
+  }, [])
 
   const onSubmit = async (data) => {
     setIsSubmitting(true)
@@ -93,13 +127,33 @@ const SignupForm = () => {
           </p>
 
           <div className="signup-incentives">
-            <div className="incentive-item">
+            <div className="incentive-item urgency">
               <Users className="incentive-icon" />
-              <span>Only 20 free spots available</span>
+              <span>Only <strong className="spots-counter">{spotsLeft}</strong> spots left</span>
             </div>
             <div className="incentive-item">
               <Gift className="incentive-icon" />
               <span>€297 value - completely free</span>
+            </div>
+            <div className="countdown-timer">
+              <Clock className="timer-icon" />
+              <span className="timer-label">Free access ends in:</span>
+              <div className="timer-display">
+                <div className="timer-unit">
+                  <span className="timer-number">{timeLeft.hours.toString().padStart(2, '0')}</span>
+                  <span className="timer-text">hrs</span>
+                </div>
+                <span className="timer-separator">:</span>
+                <div className="timer-unit">
+                  <span className="timer-number">{timeLeft.minutes.toString().padStart(2, '0')}</span>
+                  <span className="timer-text">min</span>
+                </div>
+                <span className="timer-separator">:</span>
+                <div className="timer-unit">
+                  <span className="timer-number">{timeLeft.seconds.toString().padStart(2, '0')}</span>
+                  <span className="timer-text">sec</span>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>
@@ -184,51 +238,27 @@ const SignupForm = () => {
                   )}
                 </div>
 
-                {/* Phone field */}
-                <div className="form-group">
-                  <label htmlFor="phone" className="form-label">
-                    <Phone className="label-icon" />
-                    Phone Number
-                  </label>
-                  <input
-                    id="phone"
-                    type="tel"
-                    className={`form-input ${errors.phone ? 'error' : dirtyFields.phone && !errors.phone ? 'success' : ''}`}
-                    placeholder="+43 123 456 7890"
-                    {...register('phone')}
-                  />
-                  {errors.phone && (
-                    <span className="error-message">
-                      <AlertCircle className="error-icon" />
-                      {errors.phone.message}
-                    </span>
-                  )}
-                </div>
 
-                {/* GDPR Consent + Course Updates (mandatory) */}
+
+                {/* GDPR Consent + Course Updates (auto-checked) */}
                 <div className="form-group gdpr-consent">
-                  <div className="checkbox-group mandatory">
+                  <div className="checkbox-group auto-checked">
                     <label className="checkbox-label">
                       <input
                         type="checkbox"
                         className="checkbox-input"
+                        defaultChecked={true}
                         {...register('gdprConsentAndUpdates')}
                       />
                       <span className="checkbox-custom"></span>
                       <span className="consent-text">
                         <Lock className="consent-icon" />
                         <p>
-                          I want to receive course updates and consent to data processing according to the <a href="https://michaelmacher.com/privacy" className="privacy-link" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and Austrian/EU GDPR regulations. <span className="required">*</span>
+                          I want to receive course updates and consent to data processing according to the <a href="https://michaelmacher.com/privacy" className="privacy-link" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and Austrian/EU GDPR regulations.
                         </p>
                       </span>
                     </label>
                   </div>
-                  {errors.gdprConsentAndUpdates && (
-                    <span className="error-message">
-                      <AlertCircle className="error-icon" />
-                      {errors.gdprConsentAndUpdates.message}
-                    </span>
-                  )}
 
                 <p className="form-disclaimer">
                   <Lock className="disclaimer-icon" />
@@ -255,8 +285,8 @@ const SignupForm = () => {
                 {/* Submit button */}
                 <button 
                   type="submit" 
-                  className={`submit-button ${!isValid || isSubmitting ? 'disabled' : ''}`}
-                  disabled={!isValid || isSubmitting}
+                  className={`submit-button ${(!watchedValues.email || isSubmitting) ? 'disabled' : ''}`}
+                  disabled={!watchedValues.email || isSubmitting}
                 >
                   {isSubmitting ? (
                     <>

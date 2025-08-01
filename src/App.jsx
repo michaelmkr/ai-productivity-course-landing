@@ -6,6 +6,7 @@ import BenefitsSection from './components/BenefitsSection'
 import SignupForm from './components/SignupForm'
 import SocialProof from './components/SocialProof'
 import Footer from './components/Footer'
+import ChatbotWidget from './components/ChatbotWidget'
 
 /**
  * Main App Component
@@ -52,6 +53,9 @@ function App() {
       
       {/* Footer - Legal compliance and contact information */}
       <Footer />
+      
+      {/* MichaelBot Chatbot Widget */}
+      <ChatbotWidget />
     </div>
   )
 }

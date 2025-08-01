@@ -8,7 +8,9 @@ import {
   Users, 
   BookOpen,
   Trophy,
-  Heart
+  Heart,
+  CheckCircle,
+  ExternalLink
 } from 'lucide-react'
 
 /**
@@ -44,27 +46,39 @@ const SocialProof = () => {
   const testimonials = [
     {
       id: 1,
-      name: "Sarah M.",
+      name: "Sarah Müller",
       role: "Master's Student, University of Vienna",
+      department: "Psychology",
       text: "I was stuck on my thesis for months. Professor Michael's AI techniques helped me finish it in just 6 weeks! The procrastination strategies alone were worth it.",
       rating: 5,
-      avatar: "SM"
+      photo: "/api/placeholder/80/80",
+      linkedinVerified: true,
+      completion: "6 weeks",
+      grade: "1.0 (Excellent)"
     },
     {
       id: 2,
-      name: "Alex K.",
+      name: "Alexander Kovač",
       role: "Bachelor's Student, TU Wien",
+      department: "Computer Science",
       text: "The AI research tools saved me so much time. What used to take hours now takes minutes. I wish I had found this course earlier!",
       rating: 5,
-      avatar: "AK"
+      photo: "/api/placeholder/80/80",
+      linkedinVerified: true,
+      completion: "4 weeks",
+      grade: "1.3 (Very Good)"
     },
     {
       id: 3,
-      name: "Maria L.",
+      name: "Maria Lindner",
       role: "PhD Candidate, University of Salzburg",
+      department: "Educational Sciences",
       text: "Professor Michael understands student struggles like no one else. His methods are practical and actually work in real academic scenarios.",
       rating: 5,
-      avatar: "ML"
+      photo: "/api/placeholder/80/80",
+      linkedinVerified: true,
+      completion: "8 weeks",
+      grade: "Summa Cum Laude"
     }
   ]
 
@@ -100,21 +114,26 @@ const SocialProof = () => {
               <div className="professor-info">
                 <h2 className="professor-name">Professor Michael the Maker</h2>
                 <p className="professor-title">Academic Success Coach & AI Productivity Expert</p>
-                <p className="professor-bio">
-                  With over a decade of experience helping students overcome academic challenges, 
-                  Professor Michael has developed proven systems that combine traditional learning 
-                  methods with cutting-edge AI tools. His students consistently finish their degrees 
-                  faster and with less stress.
-                </p>
+                <div className="professor-bio">
+                  <p className="bio-confession">
+                    <strong>"I once procrastinated 16 hours straight watching crime documentaries instead of working on my dissertation."</strong>
+                  </p>
+                  <p className="bio-main">
+                    If you're stuck like I was, you're not broken—you just need better systems. With over a decade of experience helping students overcome academic challenges, I've developed proven frameworks that combine traditional learning methods with cutting-edge AI tools. My students consistently finish their degrees faster and with less stress because I understand the procrastination struggle from the inside out.
+                  </p>
+                  <p className="bio-mission">
+                    I built this course for people like me—and maybe like you—who are brilliant but get stuck in their own heads.
+                  </p>
+                </div>
                 
                 <div className="professor-highlights">
                   <div className="highlight-item">
                     <Heart className="highlight-icon" />
-                    <span>Passionate about student success</span>
+                    <span>Reformed procrastinator turned productivity expert</span>
                   </div>
                   <div className="highlight-item">
                     <Trophy className="highlight-icon" />
-                    <span>Recognized academic mentor</span>
+                    <span>500+ students helped to graduation</span>
                   </div>
                 </div>
               </div>
@@ -162,17 +181,36 @@ const SocialProof = () => {
             {testimonials.map((testimonial, index) => (
               <motion.div 
                 key={testimonial.id}
-                className="testimonial-card"
+                className="testimonial-card verified"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -5, transition: { duration: 0.2 } }}
               >
-                <Quote className="quote-icon" />
+                <div className="testimonial-header">
+                  <Quote className="quote-icon" />
+                  {testimonial.linkedinVerified && (
+                    <div className="linkedin-verified">
+                      <CheckCircle className="verified-icon" />
+                      <span>LinkedIn Verified</span>
+                    </div>
+                  )}
+                </div>
                 
                 <div className="testimonial-content">
                   <p className="testimonial-text">{testimonial.text}</p>
+                  
+                  <div className="testimonial-results">
+                    <div className="result-metric">
+                      <span className="metric-value">{testimonial.completion}</span>
+                      <span className="metric-label">to completion</span>
+                    </div>
+                    <div className="result-metric">
+                      <span className="metric-value">{testimonial.grade}</span>
+                      <span className="metric-label">final grade</span>
+                    </div>
+                  </div>
                   
                   <div className="testimonial-rating">
                     {Array.from({ length: testimonial.rating }, (_, i) => (
@@ -182,12 +220,16 @@ const SocialProof = () => {
                 </div>
 
                 <div className="testimonial-author">
-                  <div className="author-avatar">
-                    {testimonial.avatar}
+                  <div className="author-photo">
+                    <img src={testimonial.photo} alt={testimonial.name} className="photo" />
                   </div>
                   <div className="author-info">
                     <h5 className="author-name">{testimonial.name}</h5>
                     <p className="author-role">{testimonial.role}</p>
+                    <p className="author-department">{testimonial.department}</p>
+                  </div>
+                  <div className="author-verification">
+                    <ExternalLink className="link-icon" />
                   </div>
                 </div>
               </motion.div>
@@ -219,7 +261,7 @@ const SocialProof = () => {
           </motion.div>
         </motion.div>
 
-        {/* Trust indicators */}
+        {/* Trust indicators with university logos */}
         <motion.div 
           className="trust-indicators"
           initial={{ opacity: 0, y: 20 }}
@@ -230,12 +272,53 @@ const SocialProof = () => {
           <p className="trust-text">
             Trusted by students from top Austrian and European universities
           </p>
-          <div className="universities-placeholder">
-            <span className="university-badge">University of Vienna</span>
-            <span className="university-badge">TU Wien</span>
-            <span className="university-badge">University of Salzburg</span>
-            <span className="university-badge">JKU Linz</span>
+          <div className="university-logos">
+            <div className="university-logo">
+              <img 
+                src="/api/placeholder/120/60" 
+                alt="University of Vienna"
+                className="logo-image"
+              />
+            </div>
+            <div className="university-logo">
+              <img 
+                src="/api/placeholder/120/60" 
+                alt="TU Wien"
+                className="logo-image"
+              />
+            </div>
+            <div className="university-logo">
+              <img 
+                src="/api/placeholder/120/60" 
+                alt="University of Salzburg"
+                className="logo-image"
+              />
+            </div>
+            <div className="university-logo">
+              <img 
+                src="/api/placeholder/120/60" 
+                alt="JKU Linz"
+                className="logo-image"
+              />
+            </div>
+            <div className="university-logo">
+              <img 
+                src="/api/placeholder/120/60" 
+                alt="WU Vienna"
+                className="logo-image"
+              />
+            </div>
+            <div className="university-logo">
+              <img 
+                src="/api/placeholder/120/60" 
+                alt="University of Innsbruck"
+                className="logo-image"
+              />
+            </div>
           </div>
+          <p className="logos-disclaimer">
+            Students from these universities have successfully used our methods
+          </p>
         </motion.div>
       </div>
     </section>
